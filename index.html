@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MBTIの心理機能 | 自分の機能スタックを知るアプリ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F7F8FC; --card:#fff; --text:#1A1A2E; --sub:#6B7280;
+  --border:#E5E7EB; --shadow:0 2px 16px rgba(30,30,60,.08);
+  --r:20px; --rsm:12px;
+  --pri:#6366F1; --pri-l:#EEF2FF; --pri-m:#C7D2FE;
+  --acc:#06B6D4; --acc-l:#ECFEFF;
+
+  /* Function colors */
+  --si:#64748B; --si-l:#F8FAFC; --si-b:#CBD5E1;
+  --fe:#DB2777; --fe-l:#FDF2F8; --fe-b:#FBCFE8;
+  --ti:#2563EB; --ti-l:#EFF6FF; --ti-b:#BFDBFE;
+  --ne:#D97706; --ne-l:#FFFBEB; --ne-b:#FDE68A;
+  --se:#EA580C; --se-l:#FFF7ED; --se-b:#FED7AA;
+  --fi:#9333EA; --fi-l:#F5F3FF; --fi-b:#DDD6FE;
+  --te:#059669; --te-l:#ECFDF5; --te-b:#A7F3D0;
+  --ni:#4F46E5; --ni-l:#EEF2FF; --ni-b:#C7D2FE;
+
+  /* E/I/S/N/T/F/J/P axis colors */
+  --e:#F97316; --e-l:#FFF7ED; --i:#6366F1; --i-l:#EEF2FF;
+  --s:#10B981; --s-l:#ECFDF5; --n:#8B5CF6; --n-l:#F5F3FF;
+  --t:#3B82F6; --t-l:#EFF6FF; --f:#EC4899; --f-l:#FDF2F8;
+  --j:#059669; --j-l:#ECFDF5; --p:#D97706; --p-l:#FFFBEB;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN',sans-serif;
+  background:var(--bg);color:var(--text);font-size:16px;line-height:1.7;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* === HEADER === */
+.hd{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.hd-inner{max-width:560px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px;}
+.hd-logo{
+  font-size:16px;font-weight:800;
+  background:linear-gradient(135deg,var(--pri),var(--acc));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hd-step{margin-left:auto;font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap;}
+.pb{height:3px;background:var(--border);}
+.pb-fill{height:100%;background:linear-gradient(90deg,var(--pri),var(--acc));transition:width .5s ease;}
+
+/* === PAGES === */
+.pg{display:none;min-height:100vh;padding-bottom:64px;}
+.pg.on{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.wrap{max-width:560px;margin:0 auto;padding:0 16px;}
+
+/* === HERO === */
+.hero{
+  background:linear-gradient(160deg,#312E81 0%,#4C1D95 45%,#0E7490 100%);
+  padding:44px 20px 40px;text-align:center;color:#fff;
+}
+.hero-em{font-size:52px;display:block;margin-bottom:12px;}
+.hero h1{font-size:26px;font-weight:900;line-height:1.3;margin-bottom:10px;}
+.hero-sub{font-size:14px;opacity:.85;line-height:1.75;}
+
+/* === DOOR HEADER === */
+.door-steps{display:flex;justify-content:center;gap:8px;padding:20px 0 0;}
+.ds{width:10px;height:10px;border-radius:50%;background:var(--border);transition:all .3s;}
+.ds.cur{width:28px;border-radius:5px;background:var(--pri);}
+.ds.done{background:var(--pri);opacity:.4;}
+.door-hd{text-align:center;padding:14px 20px 22px;}
+.door-badge{display:inline-block;font-size:12px;font-weight:700;background:var(--pri-l);color:var(--pri);padding:4px 14px;border-radius:20px;margin-bottom:12px;}
+.door-ll{font-size:56px;font-weight:900;letter-spacing:4px;line-height:1;margin-bottom:6px;}
+.door-kana{font-size:13px;color:var(--sub);}
+
+/* === CARDS === */
+.card{background:var(--card);border-radius:var(--r);padding:22px;margin-bottom:14px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.card-ttl{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.card-ttl .ico{font-size:19px;}
+
+/* === TYPE COMPARE === */
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.tc-box{border-radius:var(--rsm);padding:14px 12px;border:2px solid transparent;}
+.tc-ltr{font-size:36px;font-weight:900;display:block;margin-bottom:2px;}
+.tc-nm{font-size:10px;font-weight:700;margin-bottom:6px;opacity:.75;}
+.tc-bd{font-size:12px;line-height:1.65;}
+.box-e{background:var(--e-l);border-color:#FED7AA;color:#7C2D12;}
+.box-e .tc-ltr{color:var(--e);}
+.box-i{background:var(--i-l);border-color:var(--pri-m);color:#312E81;}
+.box-i .tc-ltr{color:var(--i);}
+.box-s{background:var(--s-l);border-color:#A7F3D0;color:#064E3B;}
+.box-s .tc-ltr{color:var(--s);}
+.box-n{background:var(--n-l);border-color:#DDD6FE;color:#4C1D95;}
+.box-n .tc-ltr{color:var(--n);}
+.box-t{background:var(--t-l);border-color:#BFDBFE;color:#1E3A5F;}
+.box-t .tc-ltr{color:var(--t);}
+.box-f{background:var(--f-l);border-color:#FBCFE8;color:#831843;}
+.box-f .tc-ltr{color:var(--f);}
+.box-j{background:var(--j-l);border-color:#A7F3D0;color:#064E3B;}
+.box-j .tc-ltr{color:var(--j);}
+.box-p{background:var(--p-l);border-color:#FDE68A;color:#78350F;}
+.box-p .tc-ltr{color:var(--p);}
+
+/* === MISCONCEPTION === */
+.mis{background:#FFFBEB;border-left:4px solid #F59E0B;border-radius:var(--rsm);padding:14px 16px;margin-bottom:12px;}
+.mis-ttl{font-size:12px;font-weight:700;color:#B45309;margin-bottom:5px;}
+.mis p{font-size:13px;color:#78350F;line-height:1.7;}
+
+/* === SUMMARY === */
+.sum{background:linear-gradient(135deg,var(--pri-l),var(--acc-l));border-radius:var(--rsm);padding:16px 18px;margin-bottom:12px;border:1px solid var(--pri-m);}
+.sum-ttl{font-size:11px;font-weight:700;color:var(--pri);margin-bottom:8px;}
+.sum ul{list-style:none;}
+.sum ul li{font-size:13px;padding:4px 0;border-bottom:1px dashed rgba(99,102,241,.2);display:flex;gap:8px;align-items:flex-start;}
+.sum ul li:last-child{border-bottom:none;}
+.sum ul li::before{content:'✦';color:var(--pri);flex-shrink:0;margin-top:3px;font-size:9px;}
+
+/* === ACCORDION === */
+.acc{background:var(--card);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:12px;overflow:hidden;}
+.acc-hd{padding:13px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;user-select:none;}
+.acc-hd:hover{background:#FAFAFA;}
+.acc-arr{transition:transform .3s;font-size:11px;color:var(--sub);}
+.acc.open .acc-arr{transform:rotate(180deg);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.acc.open .acc-body{max-height:600px;}
+.acc-in{padding:2px 16px 16px;font-size:13px;line-height:1.8;color:#4B5563;}
+.acc-in p+p{margin-top:8px;}
+
+/* === QUESTIONS === */
+.q-ttl{font-size:14px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.q-card{
+  background:var(--card);border:2px solid var(--border);border-radius:var(--rsm);
+  padding:14px 16px;margin-bottom:9px;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:10px;min-height:56px;
+}
+.q-card:active{transform:scale(.98);}
+.q-chk{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:12px;color:#fff;}
+.q-card.sel .q-chk{background:var(--pri);border-color:var(--pri);}
+.q-card.sel .q-chk::after{content:'✓';}
+.q-card.sel{border-color:var(--pri);background:var(--pri-l);}
+.q-txt{font-size:13px;line-height:1.5;flex:1;}
+.q-side{font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;flex-shrink:0;}
+
+/* === CHOICE BUTTONS === */
+.ch-ttl{font-size:13px;font-weight:700;text-align:center;color:var(--sub);margin-bottom:12px;}
+.ch-grid{display:flex;flex-direction:column;gap:9px;}
+.ch-btn{
+  border:2px solid var(--border);background:var(--card);border-radius:var(--rsm);
+  padding:0;cursor:pointer;transition:all .22s;overflow:hidden;
+  display:flex;align-items:stretch;min-height:68px;
+}
+.ch-btn:active{transform:scale(.98);}
+.ch-acc{width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;background:var(--border);transition:background .22s;}
+.ch-ltr{font-size:26px;font-weight:900;color:#fff;line-height:1;}
+.ch-body{flex:1;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;text-align:left;}
+.ch-label{font-size:14px;font-weight:700;margin-bottom:2px;}
+.ch-desc{font-size:11px;color:var(--sub);}
+.ch-mk{width:36px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--border);transition:color .22s;flex-shrink:0;padding-right:10px;}
+/* Selected states */
+.ch-btn.sel-i{border-color:var(--i);background:var(--i-l);}
+.ch-btn.sel-i .ch-acc{background:var(--i);}
+.ch-btn.sel-i .ch-mk{color:var(--i);}
+.ch-btn.sel-e{border-color:var(--e);background:var(--e-l);}
+.ch-btn.sel-e .ch-acc{background:var(--e);}
+.ch-btn.sel-e .ch-mk{color:var(--e);}
+.ch-btn.sel-s{border-color:var(--s);background:var(--s-l);}
+.ch-btn.sel-s .ch-acc{background:var(--s);}
+.ch-btn.sel-s .ch-mk{color:var(--s);}
+.ch-btn.sel-n{border-color:var(--n);background:var(--n-l);}
+.ch-btn.sel-n .ch-acc{background:var(--n);}
+.ch-btn.sel-n .ch-mk{color:var(--n);}
+.ch-btn.sel-t{border-color:var(--t);background:var(--t-l);}
+.ch-btn.sel-t .ch-acc{background:var(--t);}
+.ch-btn.sel-t .ch-mk{color:var(--t);}
+.ch-btn.sel-f{border-color:var(--f);background:var(--f-l);}
+.ch-btn.sel-f .ch-acc{background:var(--f);}
+.ch-btn.sel-f .ch-mk{color:var(--f);}
+.ch-btn.sel-j{border-color:var(--j);background:var(--j-l);}
+.ch-btn.sel-j .ch-acc{background:var(--j);}
+.ch-btn.sel-j .ch-mk{color:var(--j);}
+.ch-btn.sel-p{border-color:var(--p);background:var(--p-l);}
+.ch-btn.sel-p .ch-acc{background:var(--p);}
+.ch-btn.sel-p .ch-mk{color:var(--p);}
+.ch-btn.sel-u{border-color:#9CA3AF;background:#F9FAFB;}
+.ch-btn.sel-u .ch-acc{background:#9CA3AF;}
+.ch-btn.sel-u .ch-mk{color:#9CA3AF;}
+
+/* === NAV BUTTONS === */
+.nav{display:flex;gap:10px;padding:18px 16px 0;max-width:560px;margin:0 auto;}
+.nbtn{flex:1;padding:15px;border-radius:var(--rsm);border:none;cursor:pointer;font-size:14px;font-weight:700;transition:all .2s;}
+.nbtn-prev{background:var(--card);color:var(--sub);border:2px solid var(--border);}
+.nbtn-prev:hover{background:var(--bg);}
+.nbtn-next{background:linear-gradient(135deg,var(--pri),#818CF8);color:#fff;box-shadow:0 4px 16px rgba(99,102,241,.3);}
+.nbtn-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(99,102,241,.4);}
+.nbtn-full{flex:1;}
+
+/* === FUNCTION CARD === */
+.fn-card{
+  background:var(--card);border-radius:var(--r);margin-bottom:14px;
+  box-shadow:var(--shadow);border:1px solid var(--border);
+  overflow:hidden;transition:transform .2s;
+}
+.fn-card.dominant{border-width:2px;}
+.fn-top{display:flex;align-items:stretch;min-height:90px;}
+.fn-side{
+  width:56px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;flex-shrink:0;gap:4px;
+}
+.fn-num{
+  font-size:11px;font-weight:700;color:#fff;opacity:.7;
+}
+.fn-code{font-size:22px;font-weight:900;color:#fff;line-height:1;}
+.fn-main{flex:1;padding:16px 16px 14px 14px;}
+.fn-role-badge{
+  display:inline-block;font-size:10px;font-weight:700;padding:2px 10px;
+  border-radius:12px;margin-bottom:8px;
+}
+.fn-name{font-size:17px;font-weight:800;margin-bottom:4px;}
+.fn-desc{font-size:13px;color:var(--sub);line-height:1.6;}
+.fn-detail{
+  padding:14px 16px 16px;font-size:13px;line-height:1.75;color:#4B5563;
+  border-top:1px solid var(--border);
+}
+.fn-role-note{
+  margin-top:10px;padding:10px 12px;border-radius:8px;
+  font-size:12px;line-height:1.65;font-weight:500;
+}
+
+/* Function side colors */
+.fn-si .fn-side{background:var(--si);}
+.fn-si .fn-role-badge{background:var(--si-l);color:var(--si);}
+.fn-si .fn-name{color:var(--si);}
+.fn-si .fn-role-note{background:var(--si-l);color:#334155;}
+.fn-fe .fn-side{background:var(--fe);}
+.fn-fe .fn-role-badge{background:var(--fe-l);color:var(--fe);}
+.fn-fe .fn-name{color:var(--fe);}
+.fn-fe .fn-role-note{background:var(--fe-l);color:#831843;}
+.fn-ti .fn-side{background:var(--ti);}
+.fn-ti .fn-role-badge{background:var(--ti-l);color:var(--ti);}
+.fn-ti .fn-name{color:var(--ti);}
+.fn-ti .fn-role-note{background:var(--ti-l);color:#1E3A5F;}
+.fn-ne .fn-side{background:var(--ne);}
+.fn-ne .fn-role-badge{background:var(--ne-l);color:var(--ne);}
+.fn-ne .fn-name{color:var(--ne);}
+.fn-ne .fn-role-note{background:var(--ne-l);color:#78350F;}
+.fn-se .fn-side{background:var(--se);}
+.fn-se .fn-role-badge{background:var(--se-l);color:var(--se);}
+.fn-se .fn-name{color:var(--se);}
+.fn-se .fn-role-note{background:var(--se-l);color:#7C2D12;}
+.fn-fi .fn-side{background:var(--fi);}
+.fn-fi .fn-role-badge{background:var(--fi-l);color:var(--fi);}
+.fn-fi .fn-name{color:var(--fi);}
+.fn-fi .fn-role-note{background:var(--fi-l);color:#4C1D95;}
+.fn-te .fn-side{background:var(--te);}
+.fn-te .fn-role-badge{background:var(--te-l);color:var(--te);}
+.fn-te .fn-name{color:var(--te);}
+.fn-te .fn-role-note{background:var(--te-l);color:#064E3B;}
+.fn-ni .fn-side{background:var(--ni);}
+.fn-ni .fn-role-badge{background:var(--ni-l);color:var(--ni);}
+.fn-ni .fn-name{color:var(--ni);}
+.fn-ni .fn-role-note{background:var(--ni-l);color:#312E81;}
+
+/* === RESULT HERO === */
+.res-hero{
+  background:linear-gradient(160deg,#1E1B4B,#4C1D95,#0C4A6E);
+  padding:38px 20px 34px;text-align:center;color:#fff;
+  position:relative;overflow:hidden;
+}
+.res-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 70% 30%,rgba(255,255,255,.07),transparent 60%);
+}
+.res-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:16px;position:relative;}
+.res-type{font-size:64px;font-weight:900;letter-spacing:8px;text-shadow:0 2px 20px rgba(0,0,0,.3);position:relative;}
+.res-cap{font-size:14px;opacity:.9;line-height:1.65;margin-top:10px;position:relative;}
+
+/* === AXIS CARDS === */
+.ax-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.ax-card{background:var(--card);border-radius:var(--rsm);padding:14px;border:1px solid var(--border);text-align:center;}
+.ax-lbl{font-size:10px;color:var(--sub);margin-bottom:3px;}
+.ax-val{font-size:28px;font-weight:900;margin-bottom:2px;}
+.ax-name{font-size:11px;font-weight:600;}
+.ax-nosel{font-size:12px;color:#9CA3AF;font-weight:600;padding:8px 0;}
+
+/* === INCOMPLETE BANNER === */
+.inc{background:#FFF7ED;border:1px solid #FED7AA;border-radius:var(--rsm);padding:14px 16px;margin-bottom:14px;}
+.inc-ttl{font-size:12px;font-weight:700;color:#C2410C;margin-bottom:6px;}
+.inc-bd{font-size:13px;color:#92400E;line-height:1.6;}
+.back-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.back-btn{padding:7px 12px;border-radius:8px;border:1.5px solid #F97316;background:#fff;color:#C2410C;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.back-btn:hover{background:#FFF7ED;}
+
+/* === SHIKKURI QUESTION === */
+.sk-card{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:12px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.sk-fn{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sk-fn-badge{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;flex-shrink:0;}
+.sk-fn-name{font-size:14px;font-weight:700;}
+.sk-fn-role{font-size:11px;color:var(--sub);}
+.sk-q{font-size:14px;color:#374151;margin-bottom:12px;line-height:1.6;}
+.sk-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.sk-opt{
+  padding:10px 8px;border-radius:10px;border:2px solid var(--border);
+  background:var(--card);cursor:pointer;font-size:12px;font-weight:600;
+  text-align:center;transition:all .2s;line-height:1.3;
+}
+.sk-opt:hover{border-color:var(--pri);background:var(--pri-l);}
+.sk-opt.sel{border-color:var(--pri);background:var(--pri-l);color:var(--pri);}
+.sk-opt.sel::before{content:'✓ ';}
+
+/* === RESULT MESSAGE === */
+.sk-result{
+  border-radius:var(--r);padding:22px;text-align:center;margin-bottom:14px;
+}
+.sk-score-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0;}
+.sk-bar-fill{transition:width .8s ease;height:100%;}
+
+/* === DEEP DIVE CARD === */
+.dd-card{
+  background:var(--card);border-radius:var(--r);padding:20px;
+  border:1px solid var(--border);display:flex;gap:14px;
+  align-items:flex-start;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.dd-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.dd-ttl{font-size:15px;font-weight:700;margin-bottom:3px;}
+.dd-sub{font-size:12px;color:var(--sub);line-height:1.6;}
+.dd-link{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;color:var(--pri);text-decoration:none;}
+
+/* === CTA === */
+.cta{background:linear-gradient(135deg,#312E81,#1E3A5F);border-radius:var(--r);padding:26px 22px;text-align:center;color:#fff;margin-bottom:14px;}
+.cta h3{font-size:18px;font-weight:800;margin-bottom:8px;}
+.cta p{font-size:13px;opacity:.85;line-height:1.7;margin-bottom:18px;}
+.cta-btn{display:inline-block;background:#fff;color:#312E81;padding:13px 30px;border-radius:30px;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.2);transition:transform .2s,box-shadow .2s;}
+.cta-btn:hover{transform:translateY(-2px);}
+
+/* === TIP CARDS === */
+.tip{display:flex;gap:12px;padding:12px;border-radius:10px;background:var(--bg);margin-bottom:8px;align-items:flex-start;font-size:13px;line-height:1.6;}
+.tip-ico{font-size:18px;flex-shrink:0;margin-top:1px;}
+
+/* === GUIDE ITEMS === */
+.gi{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+.gi:last-child{border-bottom:none;}
+.gi-num{width:26px;height:26px;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.gi-ttl{font-size:14px;font-weight:700;margin-bottom:2px;}
+.gi-sub{font-size:12px;color:var(--sub);line-height:1.55;}
+
+/* === FEATURE === */
+.feat{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--border);}
+.feat:last-child{border-bottom:none;}
+.feat-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.feat-bd{font-size:13px;line-height:1.5;}
+
+/* === UTILS === */
+.hr{border:none;border-top:1px solid var(--border);margin:14px 0;}
+.warn{font-size:11px;color:var(--sub);text-align:center;padding:8px;border-top:1px dashed var(--border);margin-top:6px;}
+.hl{font-size:14px;font-weight:800;margin-bottom:10px;padding-top:4px;}
+
+@media(max-width:360px){
+  .tc{grid-template-columns:1fr;}
+  .res-type{font-size:48px;}
+  .sk-opts{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hd">
+  <div class="hd-inner">
+    <span class="hd-logo">🧠 MBTIの心理機能</span>
+    <span class="hd-step" id="hdStep"></span>
+  </div>
+</div>
+<div class="pb"><div class="pb-fill" id="pbFill" style="width:0%"></div></div>
+
+<!-- ===== PAGE 0: TOP ===== -->
+<div class="pg on" id="pg0">
+  <div class="hero">
+    <span class="hero-em">🔬</span>
+    <h1>MBTIの<br>心理機能</h1>
+    <p class="hero-sub">4文字タイプの裏にある<br>機能スタックを知るための入門アプリ</p>
+  </div>
+  <div class="wrap" style="padding-top:20px;">
+    <div class="card">
+      <div class="card-ttl"><span class="ico">💡</span>このアプリでできること</div>
+      <div class="feat"><div class="feat-ico" style="background:#EEF2FF;">🚪</div><div class="feat-bd">4つの扉で<strong>仮タイプを決める</strong></div></div>
+      <div class="feat"><div class="feat-ico" style="background:#F5F3FF;">🔬</div><div class="feat-bd">仮タイプの<strong>機能スタック（4つの心理機能）を見る</strong></div></div>
+      <div class="feat"><div class="feat-ico" style="background:#ECFDF5;">✅</div><div class="feat-bd">「この機能スタックは自分にしっくり来るか」を<strong>確認する</strong></div></div>
+      <div class="feat"><div class="feat-ico" style="background:#FFFBEB;">📚</div><div class="feat-bd">次の深掘り学習への<strong>導線</strong>を確認する</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-ttl"><span class="ico">🧠</span>心理機能とは？</div>
+      <p style="font-size:13px;color:#4B5563;line-height:1.8;margin-bottom:12px;">MBTIの4文字タイプ（例：INFP）には、それぞれ4つの心理機能が特定の順番で並んでいます。この並びを「機能スタック」と呼びます。</p>
+      <div style="background:var(--pri-l);border-radius:10px;padding:14px;font-size:13px;line-height:1.8;color:#312E81;">
+        例：INFPの機能スタックは<br>
+        <strong>① Fi（内的感情）→ ② Ne（外的直観）→ ③ Si（内的感覚）→ ④ Te（外的思考）</strong><br>
+        の順番で並んでいます。
+      </div>
+    </div>
+
+    <div class="mis">
+      <div class="mis-ttl">⚠️ はじめに</div>
+      <p>このアプリは<strong>確定診断ではありません</strong>。MBTIは自分を理解するための道具です。仮説として軽やかに使ってください。</p>
+    </div>
+  </div>
+  <div class="nav"><button class="nbtn nbtn-next nbtn-full" onclick="nav(1)">見方を読む →</button></div>
+</div>
+
+<!-- ===== PAGE 1: GUIDE ===== -->
+<div class="pg" id="pg1">
+  <div class="wrap" style="padding-top:24px;">
+    <div style="text-align:center;padding:8px 0 20px;">
+      <div style="display:inline-block;font-size:12px;font-weight:700;background:var(--pri-l);color:var(--pri);padding:4px 14px;border-radius:20px;margin-bottom:12px;">はじめに</div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">このアプリの見方</h2>
+      <p style="font-size:13px;color:var(--sub);">進める前に確認してください</p>
+    </div>
+
+    <div class="card">
+      <div class="card-ttl"><span class="ico">🗺️</span>進め方</div>
+      <div class="gi"><div class="gi-num">1</div><div><div class="gi-ttl">4つの扉で仮タイプを決める</div><div class="gi-sub">E/I・S/N・T/F・J/Pの4軸をそれぞれ仮選択します</div></div></div>
+      <div class="gi"><div class="gi-num">2</div><div><div class="gi-ttl">仮タイプ結果を確認する</div><div class="gi-sub">「今のあなたはXXXX寄りかもしれません」と表示されます</div></div></div>
+      <div class="gi"><div class="gi-num">3</div><div><div class="gi-ttl">機能スタックを見る</div><div class="gi-sub">仮タイプに対応する4つの心理機能と役割を確認します</div></div></div>
+      <div class="gi"><div class="gi-num">4</div><div><div class="gi-ttl">しっくり確認をする</div><div class="gi-sub">機能スタックが自分に合っているか確認します</div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-ttl"><span class="ico">💬</span>大切なポイント</div>
+      <div class="tip"><span class="tip-ico">👤</span><span>「<strong>普段の自分</strong>」で選んでください。仕事モードや理想の自分ではなく、自然体の自分を見てください。</span></div>
+      <div class="tip"><span class="tip-ico">👶</span><span>迷ったら<strong>子どもの頃の自分</strong>を思い出すと自然体が見えやすいことがあります。</span></div>
+      <div class="tip"><span class="tip-ico">😌</span><span><strong>ストレス時より平常時</strong>の自分を基準にしてみてください。</span></div>
+    </div>
+
+    <div class="mis">
+      <div class="mis-ttl">⚠️ 注意</div>
+      <p>仮選択は後から変えられます。「迷う」を選んでも大丈夫です。まず読みながら整理することを目標にしてください。</p>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nbtn nbtn-prev" onclick="nav(0)">← 戻る</button>
+    <button class="nbtn nbtn-next" onclick="nav(2)">第1の扉へ →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 2: DOOR E/I ===== -->
+<div class="pg" id="pg2">
+  <div class="door-steps" id="ds2"></div>
+  <div class="door-hd">
+    <div class="door-badge">第1の扉 / 全4扉</div>
+    <div class="door-ll" style="background:linear-gradient(135deg,var(--e),var(--i));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">E / I</div>
+    <div class="door-kana">エネルギーの方向性</div>
+  </div>
+  <div class="wrap">
+    <div class="tc">
+      <div class="tc-box box-e"><span class="tc-ltr">E</span><div class="tc-nm">外向 / Extraversion</div><div class="tc-bd">外の世界との関わりの中でエネルギーが活性化しやすい。話しながら考えを整理しやすい傾向があります。</div></div>
+      <div class="tc-box box-i"><span class="tc-ltr">I</span><div class="tc-nm">内向 / Introversion</div><div class="tc-bd">内側の世界に向かうことでエネルギーが充電されやすい。一人の静かな時間で整理・回復しやすい傾向があります。</div></div>
+    </div>
+
+    <div class="mis">
+      <div class="mis-ttl">⚠️ よくある誤解</div>
+      <p>「内向＝暗い・人見知り」「外向＝明るい・にぎやか」<strong>ではありません</strong>。明るいIも、静かなEもいます。エネルギーの<strong>充電方法</strong>の違いです。</p>
+    </div>
+
+    <div class="sum">
+      <div class="sum-ttl">✦ 3行まとめ</div>
+      <ul><li>Iは内側で整理し、静かな時間で充電しやすい</li><li>Eは外との関わりの中で活性化しやすい</li><li>明るい・暗いの違いではなく、充電方法の違い</li></ul>
+    </div>
+
+    <div class="q-ttl">🙋 ミニ質問 — どちらが自然ですか？</div>
+    <div id="q-ei"></div>
+
+    <div style="height:14px;"></div>
+    <div class="ch-ttl">👆 仮選択してください</div>
+    <div class="ch-grid" id="ch-ei"></div>
+    <p class="warn">仮の整理です。迷ったら「まだ迷う」でも大丈夫です</p>
+  </div>
+  <div class="nav">
+    <button class="nbtn nbtn-prev" onclick="nav(1)">← 前へ</button>
+    <button class="nbtn nbtn-next" onclick="nav(3)">第2の扉へ →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: DOOR S/N ===== -->
+<div class="pg" id="pg3">
+  <div class="door-steps" id="ds3"></div>
+  <div class="door-hd">
+    <div class="door-badge">第2の扉 / 全4扉</div>
+    <div class="door-ll" style="background:linear-gradient(135deg,var(--s),var(--n));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">S / N</div>
+    <div class="door-kana">情報の受け取り方</div>
+  </div>
+  <div class="wrap">
+    <div class="tc">
+      <div class="tc-box box-s"><span class="tc-ltr">S</span><div class="tc-nm">感覚 / Sensing</div><div class="tc-bd">五感で捉える具体的な情報・事実・データ・再現性を重視しやすい。「今ここ」の現実に注目しやすい傾向があります。</div></div>
+      <div class="tc-box box-n"><span class="tc-ltr">N</span><div class="tc-nm">直感 / iNtuition</div><div class="tc-bd">意味・可能性・パターン・抽象的なつながりを重視しやすい。「これが示す意味は何か」を探りやすい傾向があります。</div></div>
+    </div>
+
+    <div class="mis">
+      <div class="mis-ttl">⚠️ よくある誤解</div>
+      <p>「S＝想像力がない」「N＝現実離れ」<strong>ではありません</strong>。頭の良し悪しとも関係ありません。「何に自然と注目するか」の傾向の違いです。</p>
+    </div>
+
+    <div class="sum">
+      <div class="sum-ttl">✦ 3行まとめ</div>
+      <ul><li>Sは具体的な事実・データ・現実を重視しやすい</li><li>Nは意味・可能性・全体パターンを重視しやすい</li><li>現実的か想像的かの単純な話ではない</li></ul>
+    </div>
+
+    <div class="q-ttl">🙋 ミニ質問 — どちらが自然ですか？</div>
+    <div id="q-sn"></div>
+
+    <div style="height:14px;"></div>
+    <div class="ch-ttl">👆 仮選択してください</div>
+    <div class="ch-grid" id="ch-sn"></div>
+    <p class="warn">仮の整理です。迷ったら「まだ迷う」でも大丈夫です</p>
+  </div>
+  <div class="nav">
+    <button class="nbtn nbtn-prev" onclick="nav(2)">← 前へ</button>
+    <button class="nbtn nbtn-next" onclick="nav(4)">第3の扉へ →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: DOOR T/F ===== -->
+<div class="pg" id="pg4">
+  <div class="door-steps" id="ds4"></div>
+  <div class="door-hd">
+    <div class="door-badge">第3の扉 / 全4扉</div>
+    <div class="door-ll" style="background:linear-gradient(135deg,var(--t),var(--f));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">T / F</div>
+    <div class="door-kana">判断・結論の出し方</div>
+  </div>
+  <div class="wrap">
+    <div class="tc">
+      <div class="tc-box box-t"><span class="tc-ltr">T</span><div class="tc-nm">思考 / Thinking</div><div class="tc-bd">合理性・因果関係・効率・整合性を基準に判断しやすい。「筋が通っているか」を重視しやすい傾向があります。</div></div>
+      <div class="tc-box box-f"><span class="tc-ltr">F</span><div class="tc-nm">感情 / Feeling</div><div class="tc-bd">価値観・信念・人への影響・心の納得を基準に判断しやすい。「心から納得できるか」を重視しやすい傾向があります。</div></div>
+    </div>
+
+    <div class="acc" id="acc-tf">
+      <div class="acc-hd" onclick="toggleAcc('acc-tf')"><span>💡 情動とF判断の違い（重要）</span><span class="acc-arr">▼</span></div>
+      <div class="acc-body"><div class="acc-in">
+        <p><strong>「すぐ泣く・怒る」は情動の反応</strong>であり、T/Fの判断基準とは別の話です。</p>
+        <p><strong>F判断</strong>とは、長期的な価値観・信念・人間関係への影響を判断基準にすることです。感情的かどうかとは関係ありません。TでもFでも感情はあります。</p>
+      </div></div>
+    </div>
+
+    <div class="mis">
+      <div class="mis-ttl">⚠️ よくある誤解</div>
+      <p>「T＝冷たい」「F＝すぐ泣く・感情的」「FだからIQが低い」<strong>ではありません</strong>。判断の軸の違いです。</p>
+    </div>
+
+    <div class="sum">
+      <div class="sum-ttl">✦ 3行まとめ</div>
+      <ul><li>Tは論理・整合性・効率を判断基準にしやすい</li><li>Fは価値観・信念・人への影響を判断基準にしやすい</li><li>冷たい・優しいの違いではなく、判断軸の違い</li></ul>
+    </div>
+
+    <div class="q-ttl">🙋 ミニ質問 — どちらが自然ですか？</div>
+    <div id="q-tf"></div>
+
+    <div style="height:14px;"></div>
+    <div class="ch-ttl">👆 仮選択してください</div>
+    <div class="ch-grid" id="ch-tf"></div>
+    <p class="warn">仮の整理です。迷ったら「まだ迷う」でも大丈夫です</p>
+  </div>
+  <div class="nav">
+    <button class="nbtn nbtn-prev" onclick="nav(3)">← 前へ</button>
+    <button class="nbtn nbtn-next" onclick="nav(5)">第4の扉へ →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: DOOR J/P ===== -->
+<div class="pg" id="pg5">
+  <div class="door-steps" id="ds5"></div>
+  <div class="door-hd">
+    <div class="door-badge">第4の扉 / 全4扉</div>
+    <div class="door-ll" style="background:linear-gradient(135deg,var(--j),var(--p));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">J / P</div>
+    <div class="door-kana">外界への接し方</div>
+  </div>
+  <div class="wrap">
+    <div class="tc">
+      <div class="tc-box box-j"><span class="tc-ltr">J</span><div class="tc-nm">判断 / Judging</div><div class="tc-bd">結論・予定・関係が早めに確定していると安心しやすい。「決まっていること」「形が見えること」が心地よい傾向があります。</div></div>
+      <div class="tc-box box-p"><span class="tc-ltr">P</span><div class="tc-nm">知覚 / Perceiving</div><div class="tc-bd">可能性・選択肢が開いていると安心しやすい。「まだ決めなくていい」「柔軟に動ける」ことが心地よい傾向があります。</div></div>
+    </div>
+
+    <div class="mis">
+      <div class="mis-ttl">⚠️ よくある誤解</div>
+      <p>「J＝真面目・几帳面」「P＝だらしない・ルーズ」<strong>ではありません</strong>。安心しやすい状態の違いです。Pでも責任感が強く締め切りを守る人はいます。</p>
+    </div>
+
+    <div class="sum">
+      <div class="sum-ttl">✦ 3行まとめ</div>
+      <ul><li>Jは結論が出ると安心しやすい傾向がある</li><li>Pは可能性が開いていると安心しやすい傾向がある</li><li>真面目かだらしないかの違いではない</li></ul>
+    </div>
+
+    <div class="q-ttl">🙋 ミニ質問 — どちらが自然ですか？</div>
+    <div id="q-jp"></div>
+
+    <div style="height:14px;"></div>
+    <div class="ch-ttl">👆 仮選択してください</div>
+    <div class="ch-grid" id="ch-jp"></div>
+    <p class="warn">仮の整理です。迷ったら「まだ迷う」でも大丈夫です</p>
+  </div>
+  <div class="nav">
+    <button class="nbtn nbtn-prev" onclick="nav(4)">← 前へ</button>
+    <button class="nbtn nbtn-next" onclick="nav(6)">仮タイプを確認する →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 6: TYPE RESULTS ===== -->
+<div class="pg" id="pg6">
+  <div id="r6-hero"></div>
+  <div class="wrap" style="padding-top:16px;">
+    <div id="r6-inc"></div>
+    <div id="r6-axes"></div>
+    <div id="r6-nav"></div>
+  </div>
+</div>
+
+<!-- ===== PAGE 7: FUNCTION STACK ===== -->
+<div class="pg" id="pg7">
+  <div id="r7-hero"></div>
+  <div class="wrap" style="padding-top:16px;">
+    <div id="r7-intro"></div>
+    <div id="r7-stack"></div>
+    <div id="r7-note"></div>
+  </div>
+  <div class="nav" id="r7-nav">
+    <button class="nbtn nbtn-prev" onclick="nav(6)">← タイプ結果へ</button>
+    <button class="nbtn nbtn-next" onclick="nav(8)">しっくり確認へ →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 8: SHIKKURI CHECK ===== -->
+<div class="pg" id="pg8">
+  <div class="wrap" style="padding-top:24px;">
+    <div style="text-align:center;padding:8px 0 18px;">
+      <div style="display:inline-block;font-size:12px;font-weight:700;background:var(--pri-l);color:var(--pri);padding:4px 14px;border-radius:20px;margin-bottom:12px;">しっくり確認</div>
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;">このスタックは<br>自分にしっくり来ますか？</h2>
+      <p style="font-size:13px;color:var(--sub);line-height:1.6;">タイプを決めるための質問ではなく、<br>出た機能スタックが合っているかを確認するための質問です</p>
+    </div>
+    <div id="sk-questions"></div>
+    <div id="sk-result" style="display:none;"></div>
+    <div id="sk-advice" style="display:none;"></div>
+  </div>
+  <div class="nav">
+    <button class="nbtn nbtn-prev" onclick="nav(7)">← スタックへ</button>
+    <button class="nbtn nbtn-next" onclick="nav(9)">深掘り導線へ →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 9: DEEP DIVE ===== -->
+<div class="pg" id="pg9">
+  <div class="wrap" style="padding-top:24px;">
+    <div style="text-align:center;padding:8px 0 20px;">
+      <div style="display:inline-block;font-size:12px;font-weight:700;background:var(--pri-l);color:var(--pri);padding:4px 14px;border-radius:20px;margin-bottom:12px;">深掘り導線</div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">さらに深く理解するために</h2>
+      <p style="font-size:13px;color:var(--sub);">次のステップを選んでください</p>
+    </div>
+
+    <div class="dd-card">
+      <div class="dd-ico" style="background:#EEF2FF;">🗂️</div>
+      <div>
+        <div class="dd-ttl">16タイプ詳細を見る</div>
+        <div class="dd-sub">仮タイプに近い16タイプの詳細な説明を読んでみましょう。「これは自分っぽい」「これは違う」という感覚を大切に。</div>
+        <a href="./mbti-16types/" class="dd-link">16タイプ詳細へ →</a>
+      </div>
+    </div>
+
+    <div class="dd-card">
+      <div class="dd-ico" style="background:#F5F3FF;">🔬</div>
+      <div>
+        <div class="dd-ttl">心理機能をもっと学ぶ</div>
+        <div class="dd-sub">各機能の詳細な働き方・発達の仕方・機能間の相互作用をさらに深く学べます。</div>
+        <a href="./mbti-functions/" class="dd-link">心理機能を深く学ぶ →</a>
+      </div>
+    </div>
+
+    <div class="dd-card">
+      <div class="dd-ico" style="background:#ECFDF5;">🚪</div>
+      <div>
+        <div class="dd-ttl">4つの扉を見直す</div>
+        <div class="dd-sub">仮タイプの機能スタックがしっくり来なかった場合は、4つの扉を読み直してみましょう。</div>
+        <a href="./mbti-doors3/" class="dd-link">4つの扉を見直す →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-ttl"><span class="ico">🤔</span>迷った時の見直しポイント</div>
+      <div class="tip"><span class="tip-ico">👶</span><span><strong>子どもの頃の自分</strong>を思い出す。社会的な役割の前の自分が自然体に近いことがあります。</span></div>
+      <div class="tip"><span class="tip-ico">💼</span><span><strong>仕事モードではなく自然体</strong>を見る。職場での振る舞いと本来の傾向が違うことがあります。</span></div>
+      <div class="tip"><span class="tip-ico">😌</span><span><strong>ストレス時より平常時</strong>を見る。ストレス時は劣等機能が出やすく、本来のスタックとは逆の振る舞いをしやすいです。</span></div>
+      <div class="tip"><span class="tip-ico">📊</span><span>どちらも<strong>同程度に当てはまる</strong>と感じる場合は、その軸が本当に中間に近い可能性があります。</span></div>
+    </div>
+
+    <div class="mis">
+      <div class="mis-ttl">💬 最後に</div>
+      <p>MBTIは自分を「箱に入れる」ものではありません。自分の傾向を理解し、他者との違いに寛容になるためのツールです。タイプは変わることもあります。仮説として軽やかに使いましょう。</p>
+    </div>
+
+    <div class="cta">
+      <h3>🚀 一緒に整理してみませんか？</h3>
+      <p>「自分のタイプがよくわからない」「機能スタックをもっと深く理解したい」そんな方はお気軽にご相談ください。</p>
+      <a href="#contact" class="cta-btn">一緒に整理してみる</a>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="nbtn nbtn-prev" onclick="nav(8)">← しっくり確認へ</button>
+    <button class="nbtn nbtn-next" onclick="nav(0)">最初から ↺</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const FUNC_DATA = {
+  Si:{ name:'内的感覚', cls:'fn-si', color:'#64748B', desc:'慣れた感覚や過去の経験を大切にしやすい機能', detail:'信頼できる経験・実績・慣れた方法や環境を好む傾向があります。過去のデータや実績を参照して判断しやすく、変化より安定・継続を重視しやすいです。' },
+  Fe:{ name:'外的感情', cls:'fn-fe', color:'#DB2777', desc:'人との調和や関係性を整えようとしやすい機能', detail:'グループの雰囲気・他者の感情・関係性の調和を大切にします。周囲の感情状態に影響されやすく、集団の和を保とうとする傾向があります。' },
+  Ti:{ name:'内的思考', cls:'fn-ti', color:'#2563EB', desc:'自分の中で論理を整理しやすい機能', detail:'内部で一貫した論理体系を構築し、矛盾を探します。精度と正確さを重視し、自分だけの分析フレームを持ちやすいです。' },
+  Ne:{ name:'外的直観', cls:'fn-ne', color:'#D97706', desc:'外の世界から可能性やアイデアを広げやすい機能', detail:'一つの出来事から複数の可能性・アイデア・つながりを見出します。発散的な思考をしやすく、新しいアイデアを次々と思いつく傾向があります。' },
+  Se:{ name:'外的感覚', cls:'fn-se', color:'#EA580C', desc:'今この瞬間の現実や感覚に敏感な機能', detail:'今この瞬間の体験・感覚・現実の詳細に気づきやすいです。行動力があり、変化に素早く対応します。物質的な快楽や体験を楽しみやすい傾向があります。' },
+  Fi:{ name:'内的感情', cls:'fn-fi', color:'#9333EA', desc:'自分の価値観や信念を大切にしやすい機能', detail:'内側にある価値観・信念・倫理観を基準に判断します。自分が「正しい」と感じることを重視し、外から押しつけられた価値観よりも内なる確信を大切にします。' },
+  Te:{ name:'外的思考', cls:'fn-te', color:'#059669', desc:'外の世界を論理的に整理・効率化しやすい機能', detail:'客観的なデータ・システム・効率を重視します。外の世界を論理的に整理し、結果を出すことを重視する傾向があります。計画・組織化・管理が得意なことが多いです。' },
+  Ni:{ name:'内的直観', cls:'fn-ni', color:'#4F46E5', desc:'深い洞察や将来のビジョンを描きやすい機能', detail:'物事の深い意味・パターン・将来のビジョンを内側から感じ取ります。直感的な確信を持ちやすく、一点に集中して深く掘り下げる傾向があります。' },
+};
+
+const ROLES = [
+  { name:'主機能', en:'Dominant', note:'最も自然に使いやすく、「自分らしさ」が出やすい機能です。意識せず使っていることが多いです。' },
+  { name:'補助機能', en:'Auxiliary', note:'主機能を支える機能です。主機能とバランスを取りながら働き、第2の強みになりやすいです。' },
+  { name:'第三機能', en:'Tertiary', note:'ある程度使えますが、意識的な努力が必要になりやすい機能です。発達には時間がかかります。' },
+  { name:'劣等機能', en:'Inferior', note:'最も未発達で使いにくい機能です。ストレス時に出やすく、成長の余地が最も大きい部分です。' },
+];
+
+const STACKS = {
+  ISTJ:['Si','Te','Fi','Ne'], ISFJ:['Si','Fe','Ti','Ne'],
+  INFJ:['Ni','Fe','Ti','Se'], INTJ:['Ni','Te','Fi','Se'],
+  ISTP:['Ti','Se','Ni','Fe'], ISFP:['Fi','Se','Ni','Te'],
+  INFP:['Fi','Ne','Si','Te'], INTP:['Ti','Ne','Si','Fe'],
+  ESTP:['Se','Ti','Fe','Ni'], ESFP:['Se','Fi','Te','Ni'],
+  ENFP:['Ne','Fi','Te','Si'], ENTP:['Ne','Ti','Fe','Si'],
+  ESTJ:['Te','Si','Fi','Ne'], ESFJ:['Fe','Si','Ne','Ti'],
+  ENFJ:['Fe','Ni','Se','Ti'], ENTJ:['Te','Ni','Fi','Se'],
+};
+
+const TYPE_INFO = {
+  ISTJ:'信頼と実績を重んじる管理者', ISFJ:'献身的に周囲を守り支える擁護者',
+  INFJ:'深い洞察で理想を追い求める提唱者', INTJ:'戦略的思考で長期ビジョンを描く建築家',
+  ISTP:'冷静に問題を解決する実践的な巨匠', ISFP:'感性と自由を大切にする冒険家',
+  INFP:'価値観と想像力で世界を育てる仲介者', INTP:'論理と分析で真実を探求する論理学者',
+  ESTP:'行動力で今この瞬間を生きる起業家', ESFP:'明るさで周囲を楽しませるエンターテイナー',
+  ENFP:'可能性を信じ繋がりを大切にする運動家', ENTP:'議論とアイデアで枠を超える討論者',
+  ESTJ:'秩序と効率でチームをまとめる幹部', ESFJ:'調和を大切にし幸福を気にかける領事官',
+  ENFJ:'他者の成長を情熱的に支える主人公', ENTJ:'大きな目標に向けて人を動かす指揮官',
+};
+
+const AXES = ['ei','sn','tf','jp'];
+const DOOR_PGS = { ei:2, sn:3, tf:4, jp:5 };
+const DOOR_NAMES = { ei:'第1の扉 E/I', sn:'第2の扉 S/N', tf:'第3の扉 T/F', jp:'第4の扉 J/P' };
+const AXIS_NAMES = { ei:'エネルギーの方向性', sn:'情報の受け取り方', tf:'判断・結論の出し方', jp:'外界への接し方' };
+const LETTER_NAME = { I:'内向',E:'外向',S:'感覚',N:'直感',T:'思考',F:'感情',J:'判断',P:'知覚','?':'迷い中' };
+const AX_COLOR = { I:'var(--i)',E:'var(--e)',S:'var(--s)',N:'var(--n)',T:'var(--t)',F:'var(--f)',J:'var(--j)',P:'var(--p)','?':'#9CA3AF' };
+const AX_BG = { I:'var(--i-l)',E:'var(--e-l)',S:'var(--s-l)',N:'var(--n-l)',T:'var(--t-l)',F:'var(--f-l)',J:'var(--j-l)',P:'var(--p-l)','?':'#F9FAFB' };
+
+const DOOR_CFG = {
+  ei:{
+    qs:[
+      {t:'人と長時間過ごした後、一人になりたいと感じやすい',s:'I'},
+      {t:'一人でいると少し物足りなく、誰かと話したくなりやすい',s:'E'},
+      {t:'考えをまとめる時は、まず内側で整理してから話す方が落ち着く',s:'I'},
+    ],
+    chs:[
+      {v:'I',lbl:'I 寄りかも',desc:'内側で充電しやすい傾向',cls:'i'},
+      {v:'E',lbl:'E 寄りかも',desc:'外との関わりで活性化しやすい傾向',cls:'e'},
+      {v:'?',lbl:'まだ迷う',desc:'どちらか判断しにくい',cls:'u'},
+    ]
+  },
+  sn:{
+    qs:[
+      {t:'「なぜ」「どういう意味か」より「実際にどうか」「具体的にどうするか」を重視しやすい',s:'S'},
+      {t:'具体的な事実より、その意味・可能性・パターンに自然と興味が向きやすい',s:'N'},
+      {t:'細かい詳細や手順を丁寧に確認したい気持ちになりやすい',s:'S'},
+    ],
+    chs:[
+      {v:'S',lbl:'S 寄りかも',desc:'具体的な事実・データを重視しやすい',cls:'s'},
+      {v:'N',lbl:'N 寄りかも',desc:'意味・可能性・パターンを重視しやすい',cls:'n'},
+      {v:'?',lbl:'まだ迷う',desc:'どちらか判断しにくい',cls:'u'},
+    ]
+  },
+  tf:{
+    qs:[
+      {t:'判断する時、まず論理や整合性を確認したいと感じやすい',s:'T'},
+      {t:'判断する時、自分の価値観や信念に照らして「納得できるか」を重視しやすい',s:'F'},
+      {t:'効率よく結果を出すことを自然と重視しやすい',s:'T'},
+    ],
+    chs:[
+      {v:'T',lbl:'T 寄りかも',desc:'論理・整合性・効率を基準にしやすい',cls:'t'},
+      {v:'F',lbl:'F 寄りかも',desc:'価値観・信念・人への影響を基準にしやすい',cls:'f'},
+      {v:'?',lbl:'まだ迷う',desc:'どちらか判断しにくい',cls:'u'},
+    ]
+  },
+  jp:{
+    qs:[
+      {t:'予定や結論が早めに決まると、なんとなく安心しやすい',s:'J'},
+      {t:'ギリギリまで選択肢を残しておきたい・柔軟に動きたいと感じやすい',s:'P'},
+      {t:'関係や状況をはっきりさせることで気持ちが楽になりやすい',s:'J'},
+    ],
+    chs:[
+      {v:'J',lbl:'J 寄りかも',desc:'結論が出ると安心しやすい傾向',cls:'j'},
+      {v:'P',lbl:'P 寄りかも',desc:'可能性が開いていると安心しやすい傾向',cls:'p'},
+      {v:'?',lbl:'まだ迷う',desc:'どちらか判断しにくい',cls:'u'},
+    ]
+  }
+};
+
+const PROG = [0,8,22,36,50,64,75,85,95,100];
+const STEP_LBL = ['','','第1の扉 / 全4扉','第2の扉 / 全4扉','第3の扉 / 全4扉','第4の扉 / 全4扉','仮タイプ確認','機能スタック','しっくり確認','深掘り導線'];
+const SK_OPTS = ['かなりしっくり来る','少ししっくり来る','どちらとも言えない','あまりしっくり来ない'];
+
+// ============================================================
+// STATE
+// ============================================================
+const S = {
+  pg:0,
+  ch:{ei:null,sn:null,tf:null,jp:null},
+  qa:{ei:{},sn:{},tf:{},jp:{}},
+  sk:{0:null,1:null,2:null,3:null}
+};
+
+// ============================================================
+// STORAGE
+// ============================================================
+function save(){ try{ localStorage.setItem('mbti_fn_v1',JSON.stringify({ch:S.ch,qa:S.qa,sk:S.sk})); }catch(e){} }
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem('mbti_fn_v1')||'null');
+    if(d){ if(d.ch)S.ch={...S.ch,...d.ch}; if(d.qa)S.qa={...S.qa,...d.qa}; if(d.sk)S.sk={...S.sk,...d.sk}; }
+  }catch(e){}
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function nav(p){
+  document.getElementById('pg'+S.pg).classList.remove('on');
+  S.pg=p;
+  document.getElementById('pg'+p).classList.add('on');
+  document.getElementById('hdStep').textContent=STEP_LBL[p]||'';
+  document.getElementById('pbFill').style.width=PROG[p]+'%';
+  if(p===6) renderTypeResult();
+  if(p===7) renderStack();
+  if(p===8) renderShikkuri();
+  window.scrollTo({top:0,behavior:'smooth'});
+  save();
+}
+
+// ============================================================
+// DOOR STEPS
+// ============================================================
+function renderDoorSteps(pg){
+  const doorIdx=pg-2;
+  const el=document.getElementById('ds'+pg);
+  if(!el)return;
+  el.innerHTML='';
+  for(let i=0;i<4;i++){
+    const d=document.createElement('div');
+    d.className='ds'+(i<doorIdx?' done':(i===doorIdx?' cur':''));
+    el.appendChild(d);
+  }
+}
+
+// ============================================================
+// QUESTIONS
+// ============================================================
+const Q_SIDE_COLOR={I:'var(--i)',E:'var(--e)',S:'var(--s)',N:'var(--n)',T:'var(--t)',F:'var(--f)',J:'var(--j)',P:'var(--p)'};
+const Q_SIDE_BG={I:'var(--i-l)',E:'var(--e-l)',S:'var(--s-l)',N:'var(--n-l)',T:'var(--t-l)',F:'var(--f-l)',J:'var(--j-l)',P:'var(--p-l)'};
+
+function renderQs(axis,cid){
+  const c=document.getElementById(cid);
+  if(!c)return;
+  c.innerHTML='';
+  DOOR_CFG[axis].qs.forEach((q,i)=>{
+    const sel=S.qa[axis][i]!==undefined;
+    const el=document.createElement('div');
+    el.className='q-card'+(sel?' sel':'');
+    el.innerHTML=`<div class="q-chk"></div><div class="q-txt">${q.t}</div><div class="q-side" style="background:${Q_SIDE_BG[q.s]};color:${Q_SIDE_COLOR[q.s]};">${q.s}</div>`;
+    el.addEventListener('click',()=>{
+      if(S.qa[axis][i]!==undefined)delete S.qa[axis][i]; else S.qa[axis][i]=i;
+      renderQs(axis,cid);save();
+    });
+    c.appendChild(el);
+  });
+}
+
+// ============================================================
+// CHOICE BUTTONS
+// ============================================================
+function renderChs(axis,cid){
+  const c=document.getElementById(cid);
+  if(!c)return;
+  c.innerHTML='';
+  DOOR_CFG[axis].chs.forEach(opt=>{
+    const isSel=S.ch[axis]===opt.v;
+    const btn=document.createElement('div');
+    btn.className='ch-btn'+(isSel?' sel-'+opt.cls:'');
+    btn.setAttribute('role','button');
+    btn.innerHTML=`
+      <div class="ch-acc"><span class="ch-ltr">${opt.v==='?'?'？':opt.v}</span></div>
+      <div class="ch-body"><div class="ch-label">${opt.lbl}</div><div class="ch-desc">${opt.desc}</div></div>
+      <div class="ch-mk">${isSel?'✅':'○'}</div>`;
+    btn.addEventListener('click',()=>{ S.ch[axis]=opt.v; renderChs(axis,cid); save(); });
+    c.appendChild(btn);
+  });
+}
+
+// ============================================================
+// ACCORDION
+// ============================================================
+function toggleAcc(id){ document.getElementById(id).classList.toggle('open'); }
+
+// ============================================================
+// TYPE RESULT
+// ============================================================
+function getLetter(axis){ const v=S.ch[axis]; return v||null; }
+function getTypeStr(){ return AXES.map(ax=>{ const l=getLetter(ax); return l||null; }); }
+
+function renderTypeResult(){
+  const letters=getTypeStr();
+  const cnt=letters.filter(l=>l!==null).length;
+  const allDone=cnt===4;
+  const noneDone=cnt===0;
+
+  // Hero
+  const hero=document.getElementById('r6-hero');
+  if(noneDone){
+    hero.innerHTML=`<div class="res-hero"><div class="res-badge">仮タイプ確認</div><div class="res-type" style="font-size:22px;letter-spacing:1px;padding:0 10px;">4つの扉を選ぶと<br>仮タイプが表示されます</div><div class="res-cap">第1〜第4の扉をそれぞれ進んでください</div></div>`;
+  } else if(!allDone){
+    hero.innerHTML=`<div class="res-hero"><div class="res-badge">仮タイプ確認</div><div class="res-type" style="font-size:20px;letter-spacing:1px;">あと<span style="font-size:52px;">${4-cnt}</span>つ選ぶと<br>仮タイプが確定します</div><div class="res-cap">${cnt}/4 の扉を選択済み</div></div>`;
+  } else {
+    const hasQ=letters.some(l=>l==='?');
+    const tStr=letters.map(l=>l==='?'?'<span style="opacity:.45;font-size:44px;">?</span>':l).join('');
+    const cap=hasQ?'まだ迷っている軸があります。確認してから機能スタックを見てみましょう。':`今のあなたは <strong>${letters.join('')}</strong> 寄りかもしれません`;
+    hero.innerHTML=`<div class="res-hero"><div class="res-badge">仮タイプ確認</div><div class="res-type">${tStr}</div><div class="res-cap">${cap}</div></div>`;
+  }
+
+  // Incomplete
+  const inc=document.getElementById('r6-inc');
+  if(!noneDone&&!allDone){
+    const unsel=AXES.filter((_,i)=>letters[i]===null);
+    const btns=unsel.map(ax=>`<button class="back-btn" onclick="nav(${DOOR_PGS[ax]})">${DOOR_NAMES[ax]}へ →</button>`).join('');
+    inc.innerHTML=`<div class="inc"><div class="inc-ttl">🔔 未選択の扉があります</div><div class="inc-bd">あと<strong>${4-cnt}つ</strong>の扉を選ぶと仮タイプが表示されます。</div><div class="back-btns">${btns}</div></div>`;
+  } else { inc.innerHTML=''; }
+
+  // Axes
+  const axHtml=AXES.map((ax,i)=>{
+    const l=letters[i];
+    if(!l) return `<div class="ax-card"><div class="ax-lbl">${AXIS_NAMES[ax]}</div><div class="ax-nosel">未選択</div></div>`;
+    const col=AX_COLOR[l]||'#9CA3AF'; const bg=AX_BG[l]||'#F9FAFB';
+    return `<div class="ax-card" style="background:${bg};border-color:${col}30;"><div class="ax-lbl">${AXIS_NAMES[ax]}</div><div class="ax-val" style="color:${col}">${l==='?'?'？':l}</div><div class="ax-name" style="color:${col}">${LETTER_NAME[l]||l}</div></div>`;
+  }).join('');
+  document.getElementById('r6-axes').innerHTML=`<div class="ax-grid">${axHtml}</div>`;
+
+  // Nav
+  const navEl=document.getElementById('r6-nav');
+  const canGoStack=allDone&&!letters.some(l=>l==='?');
+  const hasQ2=allDone&&letters.some(l=>l==='?');
+  if(canGoStack){
+    navEl.innerHTML=`<div class="nav" style="padding:0;margin-bottom:14px;"><button class="nbtn nbtn-prev" onclick="nav(5)">← 扉に戻る</button><button class="nbtn nbtn-next" onclick="nav(7)">機能スタックを見る →</button></div>`;
+  } else if(hasQ2){
+    navEl.innerHTML=`<div style="background:#FFF7ED;border-radius:var(--rsm);padding:14px 16px;margin-bottom:12px;border:1px solid #FED7AA;"><p style="font-size:13px;color:#92400E;">まだ迷っている軸があります。扉に戻って確認するか、このまま機能スタックの候補を見ることもできます。</p></div><div class="nav" style="padding:0;margin-bottom:14px;"><button class="nbtn nbtn-prev" onclick="nav(5)">← 扉に戻る</button><button class="nbtn nbtn-next" onclick="nav(7)" style="font-size:12px;">スタック候補を見る →</button></div>`;
+  } else {
+    navEl.innerHTML=`<div class="nav" style="padding:0;margin-bottom:14px;"><button class="nbtn nbtn-prev" onclick="nav(5)">← 扉に戻る</button></div>`;
+  }
+}
+
+// ============================================================
+// FUNCTION STACK
+// ============================================================
+function renderStack(){
+  const letters=getTypeStr();
+  const hasQ=letters.some(l=>l==='?');
+  const typeStr=letters.every(l=>l&&l!=='?')?letters.join(''):null;
+
+  // Hero
+  const hero=document.getElementById('r7-hero');
+  if(typeStr){
+    const info=TYPE_INFO[typeStr]||'';
+    hero.innerHTML=`<div class="res-hero"><div class="res-badge">機能スタック</div><div class="res-type">${typeStr}</div><div class="res-cap">${info}</div></div>`;
+  } else {
+    hero.innerHTML=`<div class="res-hero"><div class="res-badge">機能スタック</div><div class="res-type" style="font-size:22px;letter-spacing:1px;">仮タイプが確定していません</div><div class="res-cap">迷っている軸があります</div></div>`;
+  }
+
+  // Intro
+  document.getElementById('r7-intro').innerHTML=`<div class="card"><div class="card-ttl"><span class="ico">🔬</span>機能スタックとは？</div><p style="font-size:13px;color:#4B5563;line-height:1.8;">4文字タイプには4つの心理機能が特定の順番で並んでいます。<strong>1番目（主機能）</strong>が最も発達しやすく、<strong>4番目（劣等機能）</strong>が最も未発達になりやすいです。</p></div>`;
+
+  // Stack
+  const stackEl=document.getElementById('r7-stack');
+  if(!typeStr){
+    // show candidates
+    const candidates=letters.map((l,i)=>{
+      if(!l||l==='?') return AXES[i]==='ei'?['I','E']:AXES[i]==='sn'?['S','N']:AXES[i]==='tf'?['T','F']:['J','P'];
+      return [l];
+    });
+    // Generate all combinations
+    const combs=[];
+    const gen=(idx,cur)=>{
+      if(idx===4){ combs.push(cur.join('')); return; }
+      candidates[idx].forEach(l=>gen(idx+1,[...cur,l]));
+    };
+    gen(0,[]);
+    const tiles=combs.map(t=>`<div style="text-align:center;padding:10px 6px;background:var(--pri-l);border-radius:10px;border:2px solid var(--pri-m);cursor:pointer;" onclick="selectCandidateType('${t}');nav(7);">
+      <div style="font-size:18px;font-weight:900;color:var(--pri);">${t}</div>
+      <div style="font-size:10px;color:var(--sub);margin-top:2px;">${TYPE_INFO[t]||''}</div>
+    </div>`).join('');
+    stackEl.innerHTML=`<div class="card"><div class="card-ttl"><span class="ico">🗂️</span>仮タイプの候補</div><p style="font-size:12px;color:var(--sub);margin-bottom:12px;">迷っている軸の組み合わせです。タップするとそのタイプのスタックを表示します。</p><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">${tiles}</div></div>`;
+    document.getElementById('r7-note').innerHTML='';
+    return;
+  }
+
+  const stack=STACKS[typeStr];
+  if(!stack){ stackEl.innerHTML='<p style="text-align:center;color:var(--sub);padding:20px;">スタックデータが見つかりませんでした</p>'; return; }
+
+  let html='';
+  stack.forEach((fn,i)=>{
+    const fd=FUNC_DATA[fn];
+    const role=ROLES[i];
+    const isDom=i===0;
+    html+=`<div class="fn-card ${fd.cls}${isDom?' dominant':''}">
+      <div class="fn-top">
+        <div class="fn-side">
+          <div class="fn-num">${i+1}</div>
+          <div class="fn-code">${fn}</div>
+        </div>
+        <div class="fn-main">
+          <div class="fn-role-badge">${role.name} / ${role.en}</div>
+          <div class="fn-name">${fd.name}</div>
+          <div class="fn-desc">${fd.desc}</div>
+        </div>
+      </div>
+      <div class="fn-detail">
+        <p>${fd.detail}</p>
+        <div class="fn-role-note">${isDom?'💫':i===1?'🤝':i===2?'🌱':'💤'} <strong>${role.name}として：</strong>${role.note}</div>
+      </div>
+    </div>`;
+  });
+  stackEl.innerHTML=html;
+
+  document.getElementById('r7-note').innerHTML=`<div class="mis"><div class="mis-ttl">💬 確認してください</div><p>このスタックを見て「なんとなく合っている」と感じますか？<br>特に<strong>主機能（${stack[0]}）と劣等機能（${stack[3]}）</strong>が自分にとってしっくり来るかを確認してみてください。</p></div>`;
+}
+
+function selectCandidateType(t){
+  const tl=t.split('');
+  S.ch.ei=tl[0]; S.ch.sn=tl[1]; S.ch.tf=tl[2]; S.ch.jp=tl[3];
+  renderChs('ei','ch-ei'); renderChs('sn','ch-sn'); renderChs('tf','ch-tf'); renderChs('jp','ch-jp');
+  save();
+}
+
+// ============================================================
+// SHIKKURI CHECK
+// ============================================================
+function renderShikkuri(){
+  const letters=getTypeStr();
+  const typeStr=letters.every(l=>l&&l!=='?')?letters.join(''):null;
+  if(!typeStr){
+    document.getElementById('sk-questions').innerHTML=`<div class="inc"><div class="inc-ttl">仮タイプが確定していません</div><div class="inc-bd">先に機能スタックページでタイプを確定させてください。</div><div class="back-btns"><button class="back-btn" onclick="nav(7)">機能スタックへ →</button></div></div>`;
+    return;
+  }
+  const stack=STACKS[typeStr];
+  if(!stack) return;
+
+  const qTexts=[
+    (fn)=>`主機能の <strong>${fn}（${FUNC_DATA[fn].name}）</strong> の説明を読んで、「これは自分の中心にある」と感じましたか？`,
+    (fn)=>`補助機能の <strong>${fn}（${FUNC_DATA[fn].name}）</strong> の説明を読んで、「これも自分にある」と感じましたか？`,
+    (fn)=>`劣等機能の <strong>${fn}（${FUNC_DATA[fn].name}）</strong> の説明を読んで、「確かにこれは苦手・ストレス時に出る」と感じましたか？`,
+    (_fn)=>`このスタック全体を見て、「自分らしい機能の並び」と感じましたか？`,
+  ];
+
+  let html='';
+  [0,1,3].forEach((stackIdx,qIdx)=>{
+    const fn=stack[stackIdx];
+    const fd=FUNC_DATA[fn];
+    const curSel=S.sk[qIdx];
+    const opts=SK_OPTS.map((o,oi)=>`<div class="sk-opt${curSel===oi?' sel':''}" onclick="selectSkOpt(${qIdx},${oi})">${o}</div>`).join('');
+    html+=`<div class="sk-card">
+      <div class="sk-fn">
+        <div class="sk-fn-badge" style="background:${fd.color};">${fn}</div>
+        <div><div class="sk-fn-name">${fd.name}</div><div class="sk-fn-role">${ROLES[stackIdx].name}</div></div>
+      </div>
+      <div class="sk-q">${qTexts[qIdx](fn)}</div>
+      <div class="sk-opts">${opts}</div>
+    </div>`;
+  });
+  // Q4 (overall)
+  const curSel3=S.sk[3];
+  const opts3=SK_OPTS.map((o,oi)=>`<div class="sk-opt${curSel3===oi?' sel':''}" onclick="selectSkOpt(3,${oi})">${o}</div>`).join('');
+  html+=`<div class="sk-card">
+    <div class="sk-fn"><div class="sk-fn-badge" style="background:linear-gradient(135deg,var(--pri),var(--acc));font-size:14px;">全体</div><div><div class="sk-fn-name">スタック全体</div><div class="sk-fn-role">総合評価</div></div></div>
+    <div class="sk-q">${qTexts[3](null)}</div>
+    <div class="sk-opts">${opts3}</div>
+  </div>`;
+  document.getElementById('sk-questions').innerHTML=html;
+  updateSkResult();
+}
+
+function selectSkOpt(qIdx,optIdx){
+  S.sk[qIdx]=optIdx; save();
+  // re-render just the question card
+  renderShikkuri();
+}
+
+function updateSkResult(){
+  const vals=Object.values(S.sk);
+  const answered=vals.filter(v=>v!==null).length;
+  if(answered<4) return;
+
+  const score=vals.reduce((sum,v)=>sum+(3-v),0); // 0=かなり=3点, 3=あまり=0点
+  const maxScore=12;
+  const pct=Math.round(score/maxScore*100);
+
+  let msg='',color='',advice='';
+  if(pct>=70){ msg='このスタックはかなりしっくり来ているようです 🎉'; color='#059669'; advice='仮タイプとして信頼度が高い状態です。次は16タイプの詳細を読んで、さらに深く確認してみましょう。'; }
+  else if(pct>=40){ msg='このスタックはある程度しっくり来ているようです 🤔'; color='#D97706'; advice='一部しっくり来ない部分があるかもしれません。しっくり来なかった機能の説明を読み直して、隣接するタイプも比較してみましょう。'; }
+  else { msg='このスタックはあまりしっくり来ないかもしれません 🔄'; color='#DC2626'; advice='4つの扉を読み直してみましょう。特に「仕事モードではなく自然体の自分」「子どもの頃の自分」を基準に再確認することをおすすめします。'; }
+
+  const fillW=pct+'%';
+  document.getElementById('sk-result').style.display='block';
+  document.getElementById('sk-result').innerHTML=`
+    <div class="sk-result" style="background:${color}18;border:1px solid ${color}40;">
+      <p style="font-size:15px;font-weight:700;color:${color};margin-bottom:10px;">${msg}</p>
+      <div style="font-size:12px;color:var(--sub);margin-bottom:6px;">しっくり度：${pct}%</div>
+      <div class="sk-score-bar"><div class="sk-bar-fill" style="width:${fillW};background:${color};"></div></div>
+    </div>`;
+
+  document.getElementById('sk-advice').style.display='block';
+  document.getElementById('sk-advice').innerHTML=`
+    <div class="mis">
+      <div class="mis-ttl">💬 アドバイス</div>
+      <p>${advice}</p>
+    </div>`;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init(){
+  load();
+  [2,3,4,5].forEach(p=>renderDoorSteps(p));
+  renderQs('ei','q-ei'); renderQs('sn','q-sn'); renderQs('tf','q-tf'); renderQs('jp','q-jp');
+  renderChs('ei','ch-ei'); renderChs('sn','ch-sn'); renderChs('tf','ch-tf'); renderChs('jp','ch-jp');
+}
+
+init();
+</script>
+</body>
+</html>
